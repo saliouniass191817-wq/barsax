@@ -1,0 +1,134 @@
+{
+  "meta": { "lang": "Wolof" },
+  "nav": {
+    "route": "Yoon wi",
+    "stats": "Limat yi",
+    "risks": "Musiba yi",
+    "audience": "Ndaw ñi ak waajur yi",
+    "voices": "Seede yi",
+    "share": "Seede",
+    "menu": "Menu",
+    "close": "Tëj"
+  },
+  "hero": {
+    "title1": "Géej gi du delloo",
+    "title2": "sunuy doom.",
+    "lead": "At mu nekk, ay junniy ndaw ci Senegaal dañuy dugg ci gaal, jëm Kanari. Ñu bari duñu agsi mukk. Site bii dafay wax dëgg ci tukki bii.",
+    "cta1": "Xam musiba yi",
+    "cta2": "Jàng seede yi",
+    "facts": [
+      { "value": "≈ 1 500 km", "label": "diggante Ndakaaru ak Kanari" },
+      { "value": "7 ba 10 fan", "label": "ci géej gi, sax lu ëpp" },
+      { "value": "9 757", "label": "ñu dee walla réer ci yoonu Atlantik ci 2024" }
+    ]
+  },
+  "route": {
+    "title": "Tukki bi, ndaw ndaw",
+    "lead": "Dañu lay jaay gént bu yàggul. Dëgg gi mooy ay guddi yu amul fan, ñu bari ci benn gaal bu ñu defaraloo napp rekk.",
+    "mapNote": "Kart bu yomb la, du natt bu wóor. Gaal yi dañuy faral di dem fu sore ngir moytu patruy yi.",
+    "steps": [
+      { "title": "Woote bi", "text": "Ab « coxeur » dafay dige tukki bu gaaw. Njëg gi : ay téeméeri junni FCFA, njaboot gi faral di fey." },
+      { "title": "Dem ci guddi", "text": "Ci tefesu Mbuur, Joal, Ndar walla Kaasamaas. Lu ëpp 100 nit, sax 200, ci benn gaal." },
+      { "title": "Bés yi ci géej", "text": "Toog te mënul yengu, tooy, xorom ak jant di lakk. Ndox ak esãs dañuy faral di jeex." },
+      { "title": "Géej gu xóot", "text": "Duus yu kawe, motoor bu dee, gaal guy wëndéelu. Yenn yi dañuy àgg ba Karayib." },
+      { "title": "Agsi, bu amee", "text": "Kër dalal, kayit, mën nañu la delloo. Liggéey bi ñu la dige, faral na di amul." }
+    ]
+  },
+  "stats": {
+    "title": "Lu ëpp 46 000 ñu agsi Kanari ci 2024. Ñaata bakkan ñoo réer ci yoon wi ?",
+    "lead": "Yoonu Atlantik bi jëm Kanari, tey, mooy benn ci yoon yi gën a rey ci àddina.",
+    "rows": [
+      { "label": "Ñi agsi Kanari, 2023", "value": 39910 },
+      { "label": "Ñi agsi Kanari, 2024", "value": 46843 },
+      { "label": "Ñi dee ak ñi réer, Atlantik, 2023", "value": 6007, "danger": true },
+      { "label": "Ñi dee ak ñi réer, Atlantik, 2024", "value": 9757, "danger": true }
+    ],
+    "source": "Fi ñu jële limat yi : minister bu Biir réewu Espaañ (ñi agsi) ; ONG Caminando Fronteras (ñi dee ak ñi réer). Limu ñi dee dëgg dafa gën a bari : gaal yu bari dañuy réer te kenn du ko xam."
+  },
+  "risks": {
+    "title": "Li ñu la duñu wax balaa ngay dem",
+    "items": [
+      { "icon": "wave", "title": "Labe", "text": "Benn duus, motoor bu dee, gaal guy wëlbatiku. Li ëpp ci ñi ci biir xamuñu féey." },
+      { "icon": "drop", "title": "Mar ak xiif", "text": "Lekk ak ndox, ñu ngi ko waajal ngir ay fan rekk. Bu tukki bi yàggee, nit ñi dañuy dee ci mar." },
+      { "icon": "money", "title": "Xaalis bu réer", "text": "Denccu njaboot gépp dafay réer. Te bu baaxul, bor bi day des." },
+      { "icon": "bars", "title": "Kaso ak dàq", "text": "Bu ngeen agsee : kër yu tëju, kayit yu yàgg, te ñu bari dañu leen di delloo réew mi." },
+      { "icon": "mind", "title": "Gaañu xol", "text": "Ñi mucc dañuy denc ay nataalu dee, ay nawle yu réer ci géej. Ñu bari duñu ko wax mukk." },
+      { "icon": "family", "title": "Njaboot yu amul xibaar", "text": "Ay yaay dañuy xaar ay at, amul néew bu ñu suul, amul tontu." }
+    ],
+    "mythsTitle": "Li ñuy wax ak dëgg gi",
+    "said": "Ñu ngi wax",
+    "truth": "Dëgg gi",
+    "myths": [
+      { "said": "« Boo agsee Espaañ, dinga gaaw am liggéey. »", "truth": "Bu amul kayit, war nga xaar ay at balaa nga liggéey ci yoon. Ñu bari ci ndool lañu dund." },
+      { "said": "« Kilifag gaal gi xam na, wóor na. »", "truth": "Kilifa gi, faral na doon benn ci ñi tukki, ñu jox ko tukki bi ci dara. Xamul géej gu xóot." },
+      { "said": "« Ñi am ndam dañu koy wone ci réseaux yi. »", "truth": "Danuy gis nataalu ñi agsi. Dunu gis mukk ñi dee ci géej." }
+    ]
+  },
+  "quote": {
+    "line1": "« Barsa walla Barsax »",
+    "line2": "Barselon walla dee.",
+    "text": "Kàddu gii, ay ndaw dañu ko wax bi ñuy dem. Dafay wone naqar, du fit. Kenn warul tànn ci diggante ñaari baat yii."
+  },
+  "gallery": {
+    "title": "Ci nataal",
+    "lead": "Tefes yi ñuy dem, gaal yi, njaboot yi di xaar."
+  },
+  "audience": {
+    "youngTitle": "Ndaw ñi",
+    "youngText": "Sa mer am na lu tax. Amul liggéey, ñu bëgg nga am, nataal yu ñi « agsi » : lépp dafa lay xiir ci dem. Waaye sa bakkan moo gën lépp.",
+    "youngTips": [
+      "Moytul ku la dige yoon wu « wóor » : mu ngi am xaalis ci sa bakkan.",
+      "Waxtaanal balaa ngay jël ndogal : ak xarit, imaam, jàngalekat, mag mu dellusi.",
+      "Laajal yoon yu dëggu : liggéeyu nawet ci Espaañ, bours, njàng."
+    ],
+    "parentsTitle": "Waajur yi",
+    "parentsText": "Tukki yu bari, xaalisu njaboot gi lañu koy fey : wurus bu ñu jaay, suuf, natt. Te sunu yaakaar ak sunu bëgg-bëgg dafay xiir doom yi ci géej gi, te dunu ko xam.",
+    "parentsTips": [
+      "Buleen fey tukki ci gaal, doonte ñu ngi leen di xiir.",
+      "Waxleen seen doom ne seen bakkan moo gën xaalis bi ñu mën a yónnee.",
+      "Xoolleen màndarga yi : noppi, xaalis buy réer, xarit yu bees, dem tefes gi ci lu bett."
+    ]
+  },
+  "voices": {
+    "title": "Seeni baat",
+    "lead": "Ñi mucc, ndaw ñi dellusi ak njaboot yi ñàkk seen nit ñu ngi wax. Seede bu nekk, dañu koy jàng balaa ñu koy def.",
+    "empty": "Amagul seede bu ñu def. Sa bos mën na doon bu jëkk bi.",
+    "loading": "Seede yi ñu ngi ñëw…",
+    "error": "Mënuñu wone seede yi léegi.",
+    "notConfigured": "Base de données bi jokkoogul : seede yi dinañu feeñ fii bu Supabase jokkoo.",
+    "anonymous": "Amul tur",
+    "seeAll": "Xool seede yépp",
+    "cta": "Wax sama xew-xew",
+    "profiles": { "rescape": "Ku mucc", "famille": "Njaboot", "revenu": "Ndaw mu dellusi", "autre": "Seede" }
+  },
+  "form": {
+    "title": "Wax sama xew-xew",
+    "lead": "Sa xew-xew mën na musal ab bakkan. Dañu koy jàng balaa ñu koy def. Mën nga nekk ku amul tur.",
+    "name": "Tur (soo bëggee)",
+    "namePh": "Bul bind dara soo bëggul ñu xam sa tur",
+    "city": "Dëkk (soo bëggee)",
+    "profile": "Yow, yaa…",
+    "language": "Làkk bi",
+    "text": "Sa seede",
+    "textPh": "Waxal li nga dund, li nga bëgg a wax ndaw ñi bëgg dem…",
+    "audio": "Walla yónnee ab kàddu (soo bëggee)",
+    "audioHelp": "Fichier audio, 10 Mo ba tey. Baax na soo bëggee wax ci wolof.",
+    "consent": "Nangu naa ñu def sama seede ci site bi, ginnaaw bu ñu ko jàngee.",
+    "submit": "Yónnee sama seede",
+    "sending": "Ñu ngi koy yónnee…",
+    "success": "Jërëjëf. Sa seede agsi na. Dañu koy def ginnaaw bu ñu ko jàngee.",
+    "errRequired": "Bindal sa seede walla yokk ab kàddu.",
+    "errConsent": "Jërëjëf ngir nangu ñu def ko.",
+    "errAudio": "Fichier audio bi ëpp na 10 Mo.",
+    "errSend": "Yónnee bi antuwul. Xoolal sa connexion te jéemaat.",
+    "notConfigured": "Formulaire bi dina dox bu base de données Supabase bi jokkoo."
+  },
+  "footer": {
+    "about": "Site bu xamle ak yee xel ci tukki bu amul kayit diggante Senegaal ak Espaañ.",
+    "more": "Ngir gën a xam",
+    "missingTitle": "Sa mbokk réer na ?",
+    "missingText": "Kuruwaa Ruus bu Senegaal ak CICR dañuy dimbali njaboot yi ngir seet seen mbokk mu réer ci yoon wi.",
+    "note": "Limat yi, ci fi ñu jële lañu ko jële, war nañu leen yeesal."
+  },
+  "photo": { "missing": "Nataal bu ñuy yokk" }
+}

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barça ou Barsakh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE grave, digne, sans misérabilisme : un site d'information qui marque sans choquer
+   IDEA une pirogue peinte de Kayar ou de Mbour, la nuit, au milieu de l'Atlantique
+   PICTURE grande scène SVG : pirogue aux couleurs vives, houle sombre, lune, cap vers les Canaries
+   COLOUR nuit océane #06192a en haut, sable #f3ebdd dessous ; jaune pirogue #f5c400, vert #0a8f4a, rouge #e03a2f
+   TYPE Big Shoulders Display (lettrage peint des pirogues) + Source Sans 3
+   LAYOUT titre en haut à gauche sur la mer, pirogue pleine largeur dessous ; sur téléphone titre puis scène */
+:root{color-scheme:light dark;--night:#06192a;--night2:#0c2a44;--sand:light-dark(#f3ebdd,#0b1c2c);--card:light-dark(#fffaf1,#10273d);--ink:light-dark(#14202b,#ecf1f5);--soft:light-dark(#4b5865,#a9b8c6);--line:light-dark(#dccfb9,#21405c);--yel:#f5c400;--grn:#0a8f4a;--red:#e03a2f;--redt:light-dark(#c42a20,#ff6a5c);--grnt:light-dark(#077a3e,#3fcf85)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--sand);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(34px,5vw,52px);font-weight:800}
+h3{font-size:26px;font-weight:800}
+p{margin:0 0 12px;max-width:68ch}
+a{color:inherit}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:19px;color:var(--soft);margin-top:12px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--night) 94%,transparent);color:#fff}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:10px max(5vw,16px)}
+.brand{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;font-size:24px;text-decoration:none;margin-right:auto}
+.brand b{color:var(--yel)}
+.links{display:flex;flex-wrap:wrap;gap:2px 16px}
+.links a{text-decoration:none;opacity:.85;padding:10px 0;font-weight:600}
+.links a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.lang{display:flex;border:1.5px solid #ffffff55;border-radius:999px;padding:3px}
+.lang button{font:700 15px "Source Sans 3",sans-serif;background:none;color:#fff;border:0;border-radius:999px;min-height:38px;min-width:52px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--yel);color:#111}
+button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.hero{background:linear-gradient(#030d17,var(--night) 40%,var(--night2));color:#fff;position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:2;padding:clamp(36px,6vw,80px) max(5vw,16px) 0}
+.hero h1{font-size:clamp(52px,9vw,112px);font-weight:900;max-width:11ch}
+.hero h1 span span{color:var(--yel)}
+.hero .lead{color:#cfdbe6;max-width:46ch;font-size:clamp(18px,2vw,21px)}
+.scene{display:block;width:100%;height:clamp(260px,38vw,460px);margin-top:-30px}
+.sig{display:flex;flex-wrap:wrap;gap:14px 32px;padding:0 max(5vw,16px) 34px;max-width:1240px;margin:0 auto;position:relative;z-index:2}
+.sig div{border-left:3px solid var(--yel);padding-left:12px;max-width:22em}
+.sig strong{display:block;font:900 clamp(30px,4vw,42px)/1 "Big Shoulders Display",Impact,sans-serif;white-space:nowrap}
+.sig span{color:#b8c7d4;font-size:15px}
+.route{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:28px}
+.stops{list-style:none;margin:0;padding:0;position:relative}
+.stops::before{content:"";position:absolute;left:15px;top:14px;bottom:14px;border-left:3px dashed var(--line)}
+.stops li{position:relative;padding:0 0 22px 48px}
+.stops li::before{content:"";position:absolute;left:5px;top:5px;width:23px;height:23px;border-radius:50%;background:var(--card);border:4px solid var(--grn)}
+.stops li.end::before{border-color:var(--red)}
+.stops b{display:block;font-size:19px}
+.stops small{color:var(--soft);font-size:16px}
+.mapbox{background:var(--night);border-radius:14px;overflow:hidden;color:#fff;margin:0}
+.mapbox svg{display:block;width:100%;height:auto}
+.mapbox p{font-size:14px;color:#a9b8c6;padding:0 16px 14px;margin:0}
+.bars{display:grid;gap:18px;margin-top:28px}
+.row{display:grid;grid-template-columns:minmax(0,16em) minmax(0,1fr) max-content;gap:12px;align-items:center}
+.track{height:34px;background:color-mix(in srgb,var(--line) 55%,transparent);border-radius:4px;overflow:hidden}
+.fill{height:100%;background:var(--grn);border-radius:4px;transform-origin:left;animation:grow 1.2s ease-out both}
+.fill.r{background:var(--red)}
+.val{font:800 26px "Big Shoulders Display",Impact,sans-serif;white-space:nowrap;text-align:right}
+.src{font-size:14px;color:var(--soft);margin-top:16px}
+@keyframes grow{from{transform:scaleX(0)}}
+@media(prefers-reduced-motion:reduce){.fill{animation:none}html{scroll-behavior:auto}}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+.card svg{width:44px;height:44px;margin-bottom:10px}
+.card p{color:var(--soft);margin:8px 0 0}
+.myth{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:14px;background:var(--card)}
+.myth>div{padding:18px 20px}
+.myth>div:first-child{border-right:1px solid var(--line)}
+.tag{font-weight:700;font-size:15px;display:block;margin-bottom:4px}
+.tag.no{color:var(--redt)}.tag.yes{color:var(--grnt)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.duo>section{padding:clamp(36px,5vw,64px) max(5vw,16px)}
+.young{background:var(--yel);color:#141414}
+.parents{background:#08703a;color:#fff}
+.duo h2{margin-bottom:14px}
+.duo ul{padding-left:20px;margin:12px 0 0}
+.duo li{margin-bottom:8px}
+.quote{background:var(--night);color:#fff}
+.quote blockquote{margin:0 auto;max-width:900px;font:800 clamp(30px,4.6vw,54px)/1.1 "Big Shoulders Display",Impact,sans-serif}
+.quote blockquote .y{color:var(--yel)}
+.quote p{color:#b8c7d4;margin:16px auto 0;max-width:900px}
+.voices{border:2px dashed var(--line);border-radius:12px;padding:24px;margin-top:24px;background:var(--card)}
+.voices p{margin:0}
+footer{background:#030d17;color:#c9d5df;font-size:16px}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px}
+footer h3{color:#fff;font-size:22px;margin-bottom:8px}
+footer ul{list-style:none;padding:0;margin:0}
+footer li{margin-bottom:6px}
+.note{font-size:14px;color:#8fa2b3;border-top:1px solid #1d3348;margin-top:28px;padding-top:16px;max-width:none}
+html[lang=fr] [data-wo]{display:none}
+html[lang=wo] [data-fr]{display:none}
+@media(max-width:860px){.route,.duo{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.links{display:none}.row{grid-template-columns:minmax(0,1fr) max-content}.row .track{grid-column:1/-1;grid-row:2}.myth{grid-template-columns:minmax(0,1fr)}.myth>div:first-child{border-right:0;border-bottom:1px solid var(--line)}.scene{margin-top:0}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Navigation principale">
+  <div class="wrap">
+    <a class="brand" href="#top">Barça <b>ou</b> Barsakh</a>
+    <div class="links">
+      <a href="#route"><span data-fr>La route</span><span data-wo>Yoon wi</span></a>
+      <a href="#chiffres"><span data-fr>Les chiffres</span><span data-wo>Limat yi</span></a>
+      <a href="#risques"><span data-fr>Les risques</span><span data-wo>Musiba yi</span></a>
+      <a href="#jeunes"><span data-fr>Jeunes et parents</span><span data-wo>Ndaw ñi ak waajur yi</span></a>
+    </div>
+    <div class="lang" role="group" aria-label="Langue / Làkk">
+      <button type="button" id="btn-fr" aria-pressed="true">FR</button>
+      <button type="button" id="btn-wo" aria-pressed="false">WO</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <h1><span data-fr>La mer ne rend pas <span>nos enfants.</span></span><span data-wo>Géej gi du delloo <span>sunuy doom.</span></span></h1>
+    <p class="lead" data-fr>Chaque année, des milliers de jeunes Sénégalais montent dans une pirogue vers les Canaries. Beaucoup n'arrivent jamais. Ce site raconte la vérité de ce voyage, sans détour.</p>
+    <p class="lead" data-wo>At mu nekk, ay junniy ndaw ci Senegaal dañuy dugg ci gaal, jëm Kanari. Ñu bari duñu agsi mukk. Site bii dafay wax dëgg ci tukki bii.</p>
+  </div>
+  <svg class="scene" id="scene" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Une pirogue peinte seule sur l'océan, la nuit"></svg>
+  <div class="sig">
+    <div><strong>≈ 1 500 km</strong><span data-fr>de Dakar aux Canaries</span><span data-wo>diggante Ndakaaru ak Kanari</span></div>
+    <div><strong>7 à 10 jours</strong><span data-fr>en mer, parfois bien plus</span><span data-wo>ci géej gi, sax lu ëpp</span></div>
+    <div><strong>9 757</strong><span data-fr>morts ou disparus sur la route atlantique en 2024, selon Caminando Fronteras</span><span data-wo>ñu dee walla réer ci yoonu Atlantik ci 2024</span></div>
+  </div>
+</header>
+
+<main>
+<section class="band" id="route">
+  <div class="wrap">
+    <h2 data-fr>Le voyage, étape par étape</h2><h2 data-wo>Tukki bi, ndaw ndaw</h2>
+    <p class="lead" data-fr>On vend un rêve de quelques jours. La réalité, ce sont des nuits sans fin, entassés dans une embarcation faite pour pêcher près des côtes.</p>
+    <p class="lead" data-wo>Dañu lay jaay gént bu yàggul. Dëgg gi mooy ay guddi yu amul fan, ñu bari ci benn gaal bu ñu defaraloo napp rekk.</p>
+    <div class="route">
+      <ol class="stops" id="stops"></ol>
+      <figure class="mapbox">
+        <svg viewBox="0 0 400 420" role="img" aria-label="Carte simplifiée : côte ouest-africaine et route vers les îles Canaries">
+          <rect width="400" height="420" fill="#06192a"/>
+          <path d="M400 0 L250 0 C240 40 270 70 262 110 C255 150 230 175 228 215 C226 255 212 285 196 318 C186 340 192 370 180 420 L400 420 Z" fill="#c9a76b" opacity=".9"/>
+          <g fill="#e8d3a8"><ellipse cx="128" cy="78" rx="14" ry="7"/><ellipse cx="160" cy="70" rx="10" ry="6"/><ellipse cx="95" cy="88" rx="11" ry="6"/><ellipse cx="192" cy="64" rx="9" ry="5"/></g>
+          <path d="M200 328 C120 300 110 200 150 90" fill="none" stroke="#f5c400" stroke-width="3" stroke-dasharray="7 7"/>
+          <path d="M210 360 C80 330 70 200 128 92" fill="none" stroke="#f5c400" stroke-width="2" stroke-dasharray="4 8" opacity=".55"/>
+          <circle cx="200" cy="328" r="7" fill="#0a8f4a" stroke="#fff" stroke-width="2"/>
+          <circle cx="232" cy="270" r="5" fill="#0a8f4a" stroke="#fff" stroke-width="2"/>
+          <circle cx="210" cy="360" r="5" fill="#0a8f4a" stroke="#fff" stroke-width="2"/>
+          <circle cx="150" cy="90" r="7" fill="#e03a2f" stroke="#fff" stroke-width="2"/>
+          <g font-family="Source Sans 3,sans-serif" font-size="15" font-weight="700" fill="#fff" paint-order="stroke" stroke="#06192a" stroke-width="4">
+            <text x="214" y="333">Dakar</text><text x="244" y="274">Saint-Louis</text><text x="222" y="372">Mbour</text>
+            <text x="112" y="44">Îles Canaries</text>
+            <text x="20" y="210" font-weight="400" font-size="14" fill="#a9c2d6">Océan Atlantique</text>
+          </g>
+          <g font-family="Source Sans 3,sans-serif" font-size="14" fill="#3b2a10"><text x="300" y="150">Mauritanie</text><text x="290" y="400">Sénégal</text></g>
+        </svg>
+        <p data-fr>Carte simplifiée, pas à l'échelle. Les pirogues font souvent un grand détour vers le large pour éviter les patrouilles, ce qui allonge le voyage.</p>
+        <p data-wo>Kart bu yomb la, du natt bu wóor. Gaal yi dañuy faral di dem fu sore ngir moytu patruy yi, loolu dafay yokk tukki bi.</p>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="chiffres" style="background:var(--card)">
+  <div class="wrap">
+    <h2 data-fr>Plus de 46 000 arrivées aux Canaries en 2024. Et combien de vies perdues en chemin ?</h2>
+    <h2 data-wo>Lu ëpp 46 000 ñu agsi Kanari ci 2024. Ñaata bakkan ñoo réer ci yoon wi ?</h2>
+    <p class="lead" data-fr>La route atlantique vers les Canaries est aujourd'hui l'une des plus meurtrières au monde.</p>
+    <p class="lead" data-wo>Yoonu Atlantik bi jëm Kanari, tey, mooy benn ci yoon yi gën a rey ci àddina.</p>
+    <div class="bars" id="bars"></div>
+    <p class="src" data-fr>Sources : ministère de l'Intérieur espagnol (arrivées aux Canaries) ; ONG Caminando Fronteras (morts et disparus sur la route atlantique). Le vrai nombre de décès est sans doute plus élevé : beaucoup de pirogues disparaissent sans laisser de trace. Chiffres à mettre à jour avec les derniers rapports.</p>
+    <p class="src" data-wo>Fi ñu jële limat yi : minister bu Biir réewu Espaañ (ñi agsi Kanari) ; ONG Caminando Fronteras (ñi dee ak ñi réer). Limu ñi dee dëgg dafa gën a bari : gaal yu bari dañuy réer te kenn du ko xam.</p>
+  </div>
+</section>
+
+<section class="band" id="risques">
+  <div class="wrap">
+    <h2 data-fr>Ce qu'on ne te dit pas avant de partir</h2><h2 data-wo>Li ñu la duñu wax balaa ngay dem</h2>
+    <div class="grid" id="risks"></div>
+    <h3 style="margin-top:44px"><span data-fr>Idées reçues et réalité</span><span data-wo>Li ñuy wax ak dëgg gi</span></h3>
+    <div id="myths"></div>
+  </div>
+</section>
+
+<section class="quote band">
+  <blockquote><span class="y" data-fr>« Barça ou Barsakh »</span><span class="y" data-wo>« Barsa walla Barsax »</span><br><span data-fr>Barcelone ou la mort.</span><span data-wo>Barselon walla dee.</span></blockquote>
+  <p data-fr>Cette phrase, des jeunes l'ont dite en partant. Elle dit le désespoir, pas le courage. Personne ne devrait avoir à choisir entre ces deux mots.</p>
+  <p data-wo>Kàddu gii, ay ndaw dañu ko wax bi ñuy dem. Dafay wone naqar, du fit. Kenn warul tànn ci diggante ñaari baat yii.</p>
+</section>
+
+<div class="duo" id="jeunes">
+  <section class="young">
+    <h2 data-fr>Aux jeunes</h2><h2 data-wo>Ndaw ñi</h2>
+    <p data-fr>Ta colère est légitime. Le manque de travail, la pression de réussir, les photos de ceux qui sont « arrivés » : tout pousse à partir. Mais ta vie vaut plus que n'importe quelle traversée.</p>
+    <p data-wo>Sa mer am na lu tax. Amul liggéey, ñu bëgg nga am, nataal yu ñi « agsi » : lépp dafa lay xiir ci dem. Waaye sa bakkan moo gën lépp.</p>
+    <ul data-fr>
+      <li>Méfie-toi de celui qui te promet un passage « sûr » : il gagne de l'argent sur ta vie.</li>
+      <li>Parle avant de décider : à un ami, un imam, un éducateur, un ancien qui est revenu.</li>
+      <li>Renseigne-toi sur les voies légales : contrats de travail saisonnier, bourses, formations.</li>
+    </ul>
+    <ul data-wo>
+      <li>Moytul ku la dige yoon wu « wóor » : mu ngi am xaalis ci sa bakkan.</li>
+      <li>Waxtaanal balaa ngay jël ndogal : ak xarit, imaam, jàngalekat, mag mu dellusi.</li>
+      <li>Laajal yoon yu dëggu : liggéeyu nawet ci Espaañ, bours, njàng.</li>
+    </ul>
+  </section>
+  <section class="parents">
+    <h2 data-fr>Aux parents</h2><h2 data-wo>Waajur yi</h2>
+    <p data-fr>Beaucoup de traversées sont payées avec l'argent de la famille : bijoux vendus, terrain mis en gage, tontine. Sans le vouloir, la fierté et l'attente de la famille poussent aussi les enfants vers la mer.</p>
+    <p data-wo>Tukki yu bari, xaalisu njaboot gi lañu koy fey : wurus bu ñu jaay, suuf, natt. Te sunu yaakaar ak sunu bëgg-bëgg dafay xiir doom yi ci géej gi, te dunu ko xam.</p>
+    <ul data-fr>
+      <li>Ne financez pas un départ en pirogue, même sous la pression.</li>
+      <li>Dites à vos enfants que leur vie compte plus que l'argent qu'ils pourraient envoyer.</li>
+      <li>Repérez les signes : silence, argent qui disparaît, nouveaux contacts, séjours soudains sur la côte.</li>
+    </ul>
+    <ul data-wo>
+      <li>Buleen fey tukki ci gaal, doonte ñu ngi leen di xiir.</li>
+      <li>Waxleen seen doom ne seen bakkan moo gën xaalis bi ñu mën a yónnee.</li>
+      <li>Xoolleen màndarga yi : noppi, xaalis buy réer, xarit yu bees, dem tefes gi ci lu bett.</li>
+    </ul>
+  </section>
+</div>
+
+<section class="band">
+  <div class="wrap">
+    <h2 data-fr>Leurs voix</h2><h2 data-wo>Seeni baat</h2>
+    <p class="lead" data-fr>Cet espace accueillera les témoignages de rescapés, de jeunes revenus et de familles endeuillées, recueillis avec leur accord.</p>
+    <p class="lead" data-wo>Fii lañuy def seede yu ñi mucc, ndaw ñi dellusi ak njaboot yi ñàkk seen nit, ak seen ndigal.</p>
+    <div class="voices">
+      <p data-fr><strong>Vous avez vécu la traversée ou perdu un proche ?</strong> Votre histoire peut sauver une vie. Elle pourra être publiée de façon anonyme, en français ou en wolof, à l'écrit ou en audio.</p>
+      <p data-wo><strong>Am nga tukki bi walla ñàkk nga sa mbokk ?</strong> Sa xew-xew mën na musal ab bakkan. Mën nañu ko def te duñu wax sa tur, ci tubaab walla ci wolof, ci bind walla ci kàddu.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h3>Barça ou Barsakh</h3>
+        <p data-fr>Un site d'information et de sensibilisation sur la migration irrégulière entre le Sénégal et l'Espagne.</p>
+        <p data-wo>Site bu xamle ak yee xel ci tukki bu amul kayit diggante Senegaal ak Espaañ.</p>
+      </div>
+      <div>
+        <h3><span data-fr>Pour aller plus loin</span><span data-wo>Ngir gën a xam</span></h3>
+        <ul>
+          <li><a href="https://caminandofronteras.org">Caminando Fronteras</a></li>
+          <li><a href="https://www.iom.int">OIM, Organisation internationale pour les migrations</a></li>
+          <li><a href="https://www.icrc.org/fr">CICR, rétablissement des liens familiaux</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3><span data-fr>Un proche a disparu ?</span><span data-wo>Sa mbokk réer na ?</span></h3>
+        <p data-fr>La Croix-Rouge sénégalaise et le CICR aident les familles à rechercher un proche disparu sur la route migratoire.</p>
+        <p data-wo>Kuruwaa Ruus bu Senegaal ak CICR dañuy dimbali njaboot yi ngir seet seen mbokk mu réer ci yoon wi.</p>
+      </div>
+    </div>
+    <p class="note">Version de travail. Les textes en wolof doivent être relus par un locuteur natif avant publication, et les chiffres mis à jour à partir des sources citées.</p>
+  </div>
+</footer>
+
+<script>
+{
+const stops=[
+ {fr:["Le recrutement","Un « coxeur » promet un passage rapide. Prix : plusieurs centaines de milliers de FCFA, souvent payés par la famille."],wo:["Woote bi","Ab « coxeur » dafay dige tukki bu gaaw. Njëg gi : ay téeméeri junni FCFA, njaboot gi faral di fey."]},
+ {fr:["Le départ de nuit","Depuis une plage de Mbour, Joal, Saint-Louis ou de Casamance. Plus de 100, parfois 200 personnes dans une seule pirogue."],wo:["Dem ci guddi","Ci tefesu Mbuur, Joal, Ndar walla Kaasamaas. Lu ëpp 100 nit, sax 200, ci benn gaal."]},
+ {fr:["Les jours en mer","Assis sans bouger, trempés, brûlés par le sel et le soleil. L'eau et le carburant viennent souvent à manquer."],wo:["Bés yi ci géej","Toog te mënul yengu, tooy, xorom ak jant di lakk. Ndox ak esãs dañuy faral di jeex."]},
+ {fr:["Le large","Houle de plusieurs mètres, moteur en panne, pirogue qui dérive. Certaines dérivent jusqu'aux Caraïbes."],wo:["Géej gu xóot","Duus yu kawe, motoor bu dee, gaal guy wëndéelu. Yenn yi dañuy àgg ba Karayib."]},
+ {end:1,fr:["L'arrivée, quand elle a lieu","Centre d'accueil, procédures, risque d'expulsion. Le travail promis n'existe souvent pas."],wo:["Agsi, bu amee","Kër dalal, kayit, mën nañu la delloo. Liggéey bi ñu la dige, faral na di amul."]}
+];
+const bars=[
+ {fr:"Arrivées aux Canaries, 2023",wo:"Ñi agsi Kanari, 2023",v:39910},
+ {fr:"Arrivées aux Canaries, 2024",wo:"Ñi agsi Kanari, 2024",v:46843},
+ {fr:"Morts et disparus, route atlantique, 2023",wo:"Ñi dee ak ñi réer, Atlantik, 2023",v:6007,r:1},
+ {fr:"Morts et disparus, route atlantique, 2024",wo:"Ñi dee ak ñi réer, Atlantik, 2024",v:9757,r:1}
+];
+const ico=(p,c)=>`<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="${c}" opacity=".15"/><path d="${p}" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const risks=[
+ {i:"M8 26c4-4 8-4 12 0s8 4 12 0 M8 33c4-4 8-4 12 0s8 4 12 0 M22 8v12",c:"#1f6fb2",fr:["La noyade","Une vague, une panne, une pirogue qui chavire. La plupart des passagers ne savent pas nager."],wo:["Labe","Benn duus, motoor bu dee, gaal guy wëlbatiku. Li ëpp ci ñi ci biir xamuñu féey."]},
+ {i:"M22 9c-6 8-9 12-9 17a9 9 0 0 0 18 0c0-5-3-9-9-17z M17 34l10-16",c:"#e03a2f",fr:["La soif et la faim","Les réserves sont prévues pour quelques jours. Quand le voyage dure, des passagers meurent de déshydratation."],wo:["Mar ak xiif","Lekk ak ndox, ñu ngi ko waajal ngir ay fan rekk. Bu tukki bi yàggee, nit ñi dañuy dee ci mar."]},
+ {i:"M14 30V16a8 8 0 0 1 16 0v14 M10 30h24 M22 30v6",c:"#b8860b",fr:["L'argent perdu","Les économies d'une famille entière disparaissent. Et en cas d'échec, la dette reste."],wo:["Xaalis bu réer","Denccu njaboot gépp dafay réer. Te bu baaxul, bor bi day des."]},
+ {i:"M12 12h20v20H12z M17 12v20 M22 12v20 M27 12v20",c:"#7a5cc0",fr:["La détention et l'expulsion","À l'arrivée : centres fermés, démarches longues, et pour beaucoup un retour forcé au pays."],wo:["Kaso ak dàq","Bu ngeen agsee : kër yu tëju, kayit yu yàgg, te ñu bari dañu leen di delloo réew mi."]},
+ {i:"M15 18a7 7 0 1 1 14 0c0 6-7 7-7 12 M22 35v1",c:"#0a8f4a",fr:["Le traumatisme","Ceux qui survivent gardent des images de mort, de compagnons perdus en mer. Beaucoup n'en parlent jamais."],wo:["Gaañu xol","Ñi mucc dañuy denc ay nataalu dee, ay nawle yu réer ci géej. Ñu bari duñu ko wax mukk."]},
+ {i:"M14 16a4 4 0 1 0 0-.1 M30 16a4 4 0 1 0 0-.1 M8 34c0-6 3-9 6-9s6 3 6 9 M24 34c0-6 3-9 6-9s6 3 6 9",c:"#c2410c",fr:["Les familles sans nouvelles","Des mères attendent pendant des années, sans corps à enterrer ni réponse."],wo:["Njaboot yu amul xibaar","Ay yaay dañuy xaar ay at, amul néew bu ñu suul, amul tontu."]}
+];
+const myths=[
+ {fr:["« Une fois en Espagne, on trouve vite du travail. »","Sans papiers, il faut souvent attendre des années avant de pouvoir travailler légalement. Beaucoup vivent dans la précarité."],wo:["« Boo agsee Espaañ, dinga gaaw am liggéey. »","Bu amul kayit, war nga xaar ay at balaa nga liggéey ci yoon. Ñu bari ci ndool lañu dund."]},
+ {fr:["« Le capitaine est expérimenté, c'est sûr. »","Le capitaine est souvent un passager à qui l'on a offert le voyage. Il ne connaît pas la haute mer."],wo:["« Kilifag gaal gi xam na, wóor na. »","Kilifa gi, faral na doon benn ci ñi tukki, ñu jox ko tukki bi ci dara. Xamul géej gu xóot."]},
+ {fr:["« Ceux qui réussissent le montrent sur les réseaux. »","On voit les photos de ceux qui sont arrivés. On ne voit jamais ceux qui sont morts en mer."],wo:["« Ñi am ndam dañu koy wone ci réseaux yi. »","Danuy gis nataalu ñi agsi. Dunu gis mukk ñi dee ci géej."]}
+];
+document.getElementById('stops').innerHTML=stops.map(s=>`<li class="${s.end?'end':''}"><span data-fr><b>${s.fr[0]}</b><small>${s.fr[1]}</small></span><span data-wo><b>${s.wo[0]}</b><small>${s.wo[1]}</small></span></li>`).join('');
+const max=Math.max(...bars.map(b=>b.v));
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+document.getElementById('bars').innerHTML=bars.map(b=>`<div class="row"><span><span data-fr>${b.fr}</span><span data-wo>${b.wo}</span></span><div class="track"><div class="fill ${b.r?'r':''}" style="width:${(b.v/max*100).toFixed(1)}%"></div></div><span class="val">${fmt(b.v)}</span></div>`).join('');
+document.getElementById('risks').innerHTML=risks.map(r=>`<article class="card">${ico(r.i,r.c)}<h3><span data-fr>${r.fr[0]}</span><span data-wo>${r.wo[0]}</span></h3><p data-fr>${r.fr[1]}</p><p data-wo>${r.wo[1]}</p></article>`).join('');
+document.getElementById('myths').innerHTML=myths.map(m=>`<div class="myth"><div><span class="tag no"><span data-fr>On dit</span><span data-wo>Ñu ngi wax</span></span><span data-fr>${m.fr[0]}</span><span data-wo>${m.wo[0]}</span></div><div><span class="tag yes"><span data-fr>La réalité</span><span data-wo>Dëgg gi</span></span><span data-fr>${m.fr[1]}</span><span data-wo>${m.wo[1]}</span></div></div>`).join('');
+
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+let stars='';for(let i=0;i<70;i++){stars+=`<circle cx="${(rnd()*1200).toFixed(0)}" cy="${(rnd()*230).toFixed(0)}" r="${(rnd()*1.4+.3).toFixed(2)}" fill="#fff" opacity="${(rnd()*.6+.2).toFixed(2)}"/>`}
+const wave=(y,a,c,o)=>{let d=`M0 ${y}`;for(let x=0;x<=1200;x+=60){d+=` Q${x+30} ${y-a} ${x+60} ${y}`}return `<path d="${d} V460 H0Z" fill="${c}" opacity="${o}"/>`};
+const people=Array.from({length:24},(_,i)=>{const x=448+i*13+rnd()*4;const h=15+rnd()*8;return `<g fill="#0a1622"><circle cx="${x.toFixed(1)}" cy="${(314-h).toFixed(1)}" r="5"/><rect x="${(x-5).toFixed(1)}" y="${(314-h+4).toFixed(1)}" width="10" height="${(h+2).toFixed(1)}" rx="4"/></g>`}).join('');
+document.getElementById('scene').innerHTML=`
+<defs><radialGradient id="moon"><stop offset="0" stop-color="#fff7d6"/><stop offset="1" stop-color="#f5e3a0"/></radialGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#f5e3a0" stop-opacity=".35"/><stop offset="1" stop-color="#f5e3a0" stop-opacity="0"/></radialGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123a5c"/><stop offset="1" stop-color="#04111d"/></linearGradient></defs>
+${stars}
+<circle cx="930" cy="110" r="110" fill="url(#glow)"/><circle cx="930" cy="110" r="44" fill="url(#moon)"/>
+<path d="M610 300 L1040 300 L980 460 L700 460Z" fill="#f5e3a0" opacity=".07"/>
+${wave(300,10,'url(#sea)',1)}
+<g transform="translate(600 318) scale(1.55) translate(-600 -318)">
+ ${people}
+ <path d="M380 312 C420 318 700 318 780 304 L800 290 C790 330 760 352 700 356 L470 356 C420 352 390 336 380 312Z" fill="#0a8f4a"/>
+ <path d="M386 322 C440 330 720 330 792 312 L788 322 C720 342 450 342 392 334Z" fill="#f5c400"/>
+ <path d="M398 338 C460 346 700 346 778 330 L770 340 C700 356 470 356 404 348Z" fill="#e03a2f"/>
+ <path d="M380 312 C384 300 376 286 360 278 L384 300Z" fill="#0a8f4a"/>
+ <path d="M800 290 C808 280 822 276 836 278 L806 296Z" fill="#0a8f4a"/>
+ <g fill="#fff" opacity=".9"><circle cx="520" cy="344" r="3"/><circle cx="560" cy="345" r="3"/><circle cx="600" cy="345" r="3"/><circle cx="640" cy="344" r="3"/></g>
+</g>
+${wave(352,12,'#0b2c47',.95)}
+${wave(392,16,'#082238',1)}
+${wave(430,14,'#051827',1)}`;
+
+const setLang=l=>{document.documentElement.lang=l;document.getElementById('btn-fr').setAttribute('aria-pressed',String(l==='fr'));document.getElementById('btn-wo').setAttribute('aria-pressed',String(l==='wo'));try{localStorage.setItem('lang',l)}catch(e){}};
+document.getElementById('btn-fr').addEventListener('click',()=>setLang('fr'));
+document.getElementById('btn-wo').addEventListener('click',()=>setLang('wo'));
+let saved='fr';try{saved=localStorage.getItem('lang')||'fr'}catch(e){}
+setLang(saved==='wo'?'wo':'fr');
+}
+</script>
+</body>
+</html>

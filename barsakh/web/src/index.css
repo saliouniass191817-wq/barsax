@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@theme {
+  --color-night: #06192a;
+  --color-night-2: #0c2a44;
+  --color-abyss: #030d17;
+  --color-sable: #f3ebdd;
+  --color-sable-2: #fffaf1;
+  --color-ligne: #e2d6c1;
+  --color-ink: #14202b;
+  --color-soft: #4b5865;
+  --color-moon: #f5e3a0;
+  --color-jaune: #f5c400;
+  --color-vert: #0a8f4a;
+  --color-vert-fonce: #08703a;
+  --color-rouge: #e03a2f;
+  --font-display: "Big Shoulders Display", Impact, sans-serif;
+  --font-sans: "Source Sans 3", system-ui, sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { @apply bg-sable text-ink font-sans antialiased; font-size: 17px; line-height: 1.6; }
+  h1, h2, h3 { @apply font-display; line-height: 1.05; text-wrap: balance; }
+  :focus-visible { outline: 3px solid var(--color-jaune); outline-offset: 3px; border-radius: 6px; }
+}
+
+@keyframes grow { from { transform: scaleX(0); } }
+.bar-grow { transform-origin: left; animation: grow 1.3s cubic-bezier(.2,.8,.2,1) both; }
+
+@keyframes bob { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-6px) rotate(-.6deg); } }
+.boat-bob { animation: bob 5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .bar-grow, .boat-bob { animation: none; }
+}

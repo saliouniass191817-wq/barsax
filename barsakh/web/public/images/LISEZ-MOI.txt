@@ -1,0 +1,23 @@
+OÙ METTRE LES IMAGES
+====================
+
+Dépose tes photos ICI, avec exactement ces noms :
+
+  accueil.jpg        → fond de l'accueil, derrière la pirogue (facultatif)
+  route-plage.jpg    → section « La route » (pirogues sur une plage)
+  jeunes.jpg         → bloc jaune « Aux jeunes »
+  parents.jpg        → bloc vert « Aux parents »
+  partage.jpg        → aperçu quand on partage le lien sur WhatsApp/Facebook
+                       (format 1200 x 630 px)
+
+  galerie/1.jpg … galerie/4.jpg  → section « En images »
+
+Pour changer les noms, les légendes ou ajouter des photos à la galerie,
+modifie le fichier :  web/src/lib/images.js
+
+Conseils :
+- JPG ou WebP, 1600 px de large maximum, moins de 300 Ko par image
+  (beaucoup de visiteurs sont sur mobile avec une connexion limitée).
+- N'utilise que des photos dont tu as les droits.
+- Pas de visage reconnaissable sans l'accord de la personne,
+  surtout pour les rescapés et les familles.

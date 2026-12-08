@@ -1,0 +1,134 @@
+{
+  "meta": { "lang": "Français" },
+  "nav": {
+    "route": "La route",
+    "stats": "Les chiffres",
+    "risks": "Les risques",
+    "audience": "Jeunes et parents",
+    "voices": "Témoignages",
+    "share": "Témoigner",
+    "menu": "Menu",
+    "close": "Fermer"
+  },
+  "hero": {
+    "title1": "La mer ne rend pas",
+    "title2": "nos enfants.",
+    "lead": "Chaque année, des milliers de jeunes Sénégalais montent dans une pirogue vers les Canaries. Beaucoup n'arrivent jamais. Ce site raconte la vérité de ce voyage, sans détour.",
+    "cta1": "Comprendre les risques",
+    "cta2": "Lire les témoignages",
+    "facts": [
+      { "value": "≈ 1 500 km", "label": "de Dakar aux Canaries" },
+      { "value": "7 à 10 jours", "label": "en mer, parfois bien plus" },
+      { "value": "9 757", "label": "morts ou disparus sur la route atlantique en 2024" }
+    ]
+  },
+  "route": {
+    "title": "Le voyage, étape par étape",
+    "lead": "On vend un rêve de quelques jours. La réalité, ce sont des nuits sans fin, entassés dans une embarcation faite pour pêcher près des côtes.",
+    "mapNote": "Carte simplifiée, pas à l'échelle. Les pirogues font souvent un grand détour vers le large pour éviter les patrouilles.",
+    "steps": [
+      { "title": "Le recrutement", "text": "Un « coxeur » promet un passage rapide. Prix : plusieurs centaines de milliers de FCFA, souvent payés par la famille." },
+      { "title": "Le départ de nuit", "text": "Depuis une plage de Mbour, Joal, Saint-Louis ou de Casamance. Plus de 100, parfois 200 personnes dans une seule pirogue." },
+      { "title": "Les jours en mer", "text": "Assis sans bouger, trempés, brûlés par le sel et le soleil. L'eau et le carburant viennent souvent à manquer." },
+      { "title": "Le large", "text": "Houle de plusieurs mètres, moteur en panne, pirogue qui dérive. Certaines dérivent jusqu'aux Caraïbes." },
+      { "title": "L'arrivée, quand elle a lieu", "text": "Centre d'accueil, procédures, risque d'expulsion. Le travail promis n'existe souvent pas." }
+    ]
+  },
+  "stats": {
+    "title": "Plus de 46 000 arrivées aux Canaries en 2024. Et combien de vies perdues en chemin ?",
+    "lead": "La route atlantique vers les Canaries est aujourd'hui l'une des plus meurtrières au monde.",
+    "rows": [
+      { "label": "Arrivées aux Canaries, 2023", "value": 39910 },
+      { "label": "Arrivées aux Canaries, 2024", "value": 46843 },
+      { "label": "Morts et disparus, route atlantique, 2023", "value": 6007, "danger": true },
+      { "label": "Morts et disparus, route atlantique, 2024", "value": 9757, "danger": true }
+    ],
+    "source": "Sources : ministère de l'Intérieur espagnol (arrivées) ; ONG Caminando Fronteras (morts et disparus). Le vrai nombre de décès est sans doute plus élevé : beaucoup de pirogues disparaissent sans laisser de trace."
+  },
+  "risks": {
+    "title": "Ce qu'on ne te dit pas avant de partir",
+    "items": [
+      { "icon": "wave", "title": "La noyade", "text": "Une vague, une panne, une pirogue qui chavire. La plupart des passagers ne savent pas nager." },
+      { "icon": "drop", "title": "La soif et la faim", "text": "Les réserves sont prévues pour quelques jours. Quand le voyage dure, des passagers meurent de déshydratation." },
+      { "icon": "money", "title": "L'argent perdu", "text": "Les économies d'une famille entière disparaissent. Et en cas d'échec, la dette reste." },
+      { "icon": "bars", "title": "La détention et l'expulsion", "text": "À l'arrivée : centres fermés, démarches longues, et pour beaucoup un retour forcé au pays." },
+      { "icon": "mind", "title": "Le traumatisme", "text": "Ceux qui survivent gardent des images de mort, de compagnons perdus en mer. Beaucoup n'en parlent jamais." },
+      { "icon": "family", "title": "Les familles sans nouvelles", "text": "Des mères attendent pendant des années, sans corps à enterrer ni réponse." }
+    ],
+    "mythsTitle": "Idées reçues et réalité",
+    "said": "On dit",
+    "truth": "La réalité",
+    "myths": [
+      { "said": "« Une fois en Espagne, on trouve vite du travail. »", "truth": "Sans papiers, il faut souvent attendre des années avant de pouvoir travailler légalement. Beaucoup vivent dans la précarité." },
+      { "said": "« Le capitaine est expérimenté, c'est sûr. »", "truth": "Le capitaine est souvent un passager à qui l'on a offert le voyage. Il ne connaît pas la haute mer." },
+      { "said": "« Ceux qui réussissent le montrent sur les réseaux. »", "truth": "On voit les photos de ceux qui sont arrivés. On ne voit jamais ceux qui sont morts en mer." }
+    ]
+  },
+  "quote": {
+    "line1": "« Barça ou Barsakh »",
+    "line2": "Barcelone ou la mort.",
+    "text": "Cette phrase, des jeunes l'ont dite en partant. Elle dit le désespoir, pas le courage. Personne ne devrait avoir à choisir entre ces deux mots."
+  },
+  "gallery": {
+    "title": "En images",
+    "lead": "Les plages de départ, les pirogues, les familles qui attendent."
+  },
+  "audience": {
+    "youngTitle": "Aux jeunes",
+    "youngText": "Ta colère est légitime. Le manque de travail, la pression de réussir, les photos de ceux qui sont « arrivés » : tout pousse à partir. Mais ta vie vaut plus que n'importe quelle traversée.",
+    "youngTips": [
+      "Méfie-toi de celui qui te promet un passage « sûr » : il gagne de l'argent sur ta vie.",
+      "Parle avant de décider : à un ami, un imam, un éducateur, un ancien qui est revenu.",
+      "Renseigne-toi sur les voies légales : contrats de travail saisonnier, bourses, formations."
+    ],
+    "parentsTitle": "Aux parents",
+    "parentsText": "Beaucoup de traversées sont payées avec l'argent de la famille : bijoux vendus, terrain mis en gage, tontine. Sans le vouloir, la fierté et l'attente de la famille poussent aussi les enfants vers la mer.",
+    "parentsTips": [
+      "Ne financez pas un départ en pirogue, même sous la pression.",
+      "Dites à vos enfants que leur vie compte plus que l'argent qu'ils pourraient envoyer.",
+      "Repérez les signes : silence, argent qui disparaît, nouveaux contacts, séjours soudains sur la côte."
+    ]
+  },
+  "voices": {
+    "title": "Leurs voix",
+    "lead": "Des rescapés, des jeunes revenus et des familles endeuillées racontent. Chaque témoignage est relu avant publication.",
+    "empty": "Aucun témoignage publié pour l'instant. Le tien peut être le premier.",
+    "loading": "Chargement des témoignages…",
+    "error": "Impossible de charger les témoignages pour le moment.",
+    "notConfigured": "La base de données n'est pas encore connectée : les témoignages apparaîtront ici une fois Supabase configuré.",
+    "anonymous": "Anonyme",
+    "seeAll": "Voir tous les témoignages",
+    "cta": "Partager mon histoire",
+    "profiles": { "rescape": "Rescapé·e", "famille": "Famille", "revenu": "Jeune revenu", "autre": "Témoin" }
+  },
+  "form": {
+    "title": "Partager mon histoire",
+    "lead": "Ton histoire peut sauver une vie. Elle sera relue par notre équipe avant d'être publiée. Tu peux rester anonyme.",
+    "name": "Prénom (facultatif)",
+    "namePh": "Laisse vide pour rester anonyme",
+    "city": "Ville ou village (facultatif)",
+    "profile": "Tu es…",
+    "language": "Langue du témoignage",
+    "text": "Ton témoignage",
+    "textPh": "Raconte ce que tu as vécu, ce que tu voudrais dire aux jeunes qui pensent partir…",
+    "audio": "Ou envoie un message vocal (facultatif)",
+    "audioHelp": "Fichier audio, 10 Mo maximum. Pratique si tu préfères parler en wolof.",
+    "consent": "J'accepte que mon témoignage soit publié sur ce site, après relecture.",
+    "submit": "Envoyer mon témoignage",
+    "sending": "Envoi en cours…",
+    "success": "Merci. Ton témoignage a bien été reçu. Il sera publié après relecture.",
+    "errRequired": "Écris un témoignage ou ajoute un message vocal.",
+    "errConsent": "Merci de cocher la case d'accord pour la publication.",
+    "errAudio": "Le fichier audio dépasse 10 Mo.",
+    "errSend": "L'envoi a échoué. Vérifie ta connexion et réessaie.",
+    "notConfigured": "Le formulaire sera actif dès que la base de données Supabase sera connectée."
+  },
+  "footer": {
+    "about": "Un site d'information et de sensibilisation sur la migration irrégulière entre le Sénégal et l'Espagne.",
+    "more": "Pour aller plus loin",
+    "missingTitle": "Un proche a disparu ?",
+    "missingText": "La Croix-Rouge sénégalaise et le CICR aident les familles à rechercher un proche disparu sur la route migratoire.",
+    "note": "Les chiffres proviennent des sources citées et doivent être mis à jour régulièrement."
+  },
+  "photo": { "missing": "Image à ajouter" }
+}

@@ -19,7 +19,7 @@ export const IMAGES = {
   // Grande photo de fond de l'accueil, derrière la pirogue (facultatif)
   hero: '/images/galerie/acceuil.jpg',
   // Section « La route » : pirogues sur une plage de départ
-  route: '/images/galerie/jeunes.jpg',
+  route: '/images/galerie/route-itinéraire.jpg',
   // Section « Aux jeunes »
   jeunes: '/images/galerie/jeunes.jpg',
   // Section « Aux parents »

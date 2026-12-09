@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { supabase } from '../lib/supabase'
 import Icon from './Icon'
@@ -16,18 +16,93 @@ export default function TestimonialForm() {
   const { t, i18n } = useTranslation()
   const [form, setForm] = useState({ profil: 'rescape', langue: i18n.language, contenu: '', consentement: false })
   const [audio, setAudio] = useState(null)
+  const [recording, setRecording] = useState(false)
+  const [audioPreview, setAudioPreview] = useState('')
   const [status, setStatus] = useState('idle')
   const [error, setError] = useState('')
   const [withdrawalCode, setWithdrawalCode] = useState('')
   const [withdrawalInput, setWithdrawalInput] = useState('')
   const [withdrawalStatus, setWithdrawalStatus] = useState('idle')
   const [withdrawalError, setWithdrawalError] = useState('')
+  const recorderRef = useRef(null)
+  const streamRef = useRef(null)
+  const recordingChunksRef = useRef([])
+
+  useEffect(() => {
+    if (!audio) {
+      setAudioPreview('')
+      return undefined
+    }
+    const previewUrl = URL.createObjectURL(audio)
+    setAudioPreview(previewUrl)
+    return () => URL.revokeObjectURL(previewUrl)
+  }, [audio])
+
+  useEffect(() => () => {
+    recorderRef.current?.stop()
+    streamRef.current?.getTracks().forEach((track) => track.stop())
+  }, [])
 
   const set = (key) => (event) => setForm({ ...form, [key]: event.target.type === 'checkbox' ? event.target.checked : event.target.value })
+
+  async function startRecording() {
+    setError('')
+    if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
+      setError(t('form.errRecorderUnsupported'))
+      return
+    }
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
+      streamRef.current = stream
+      const mimeType = ['audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus', 'audio/mp4']
+        .find((type) => MediaRecorder.isTypeSupported(type))
+      const recorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream)
+      recordingChunksRef.current = []
+      let recordingTooLarge = false
+      recorder.ondataavailable = (event) => {
+        if (event.data.size > 0 && !recordingTooLarge) {
+          recordingChunksRef.current.push(event.data)
+          const totalSize = recordingChunksRef.current.reduce((size, chunk) => size + chunk.size, 0)
+          if (totalSize > MAX_AUDIO) {
+            recordingTooLarge = true
+            recorder.stop()
+          }
+        }
+      }
+      recorder.onstop = () => {
+        stream.getTracks().forEach((track) => track.stop())
+        streamRef.current = null
+        recorderRef.current = null
+        setRecording(false)
+        if (recordingTooLarge) {
+          recordingChunksRef.current = []
+          setError(t('form.errAudio'))
+          return
+        }
+        const blob = new Blob(recordingChunksRef.current, { type: recorder.mimeType || 'audio/webm' })
+        if (!blob.size) return
+        const extension = blob.type.includes('ogg') ? 'ogg' : blob.type.includes('mp4') ? 'mp4' : 'webm'
+        setAudio(new File([blob], `temoignage.${extension}`, { type: blob.type }))
+      }
+      recorderRef.current = recorder
+      recorder.start(1000)
+      setRecording(true)
+    } catch {
+      streamRef.current?.getTracks().forEach((track) => track.stop())
+      streamRef.current = null
+      setError(t('form.errRecorderPermission'))
+    }
+  }
+
+  function stopRecording() {
+    if (recorderRef.current?.state === 'recording') recorderRef.current.stop()
+  }
 
   async function onSubmit(event) {
     event.preventDefault()
     setError('')
+    if (recording) return setError(t('form.stopBeforeSubmit'))
     if (!form.contenu.trim() && !audio) return setError(t('form.errRequired'))
     if (audio && (audio.size > MAX_AUDIO || !audio.type.startsWith('audio/'))) return setError(t('form.errAudio'))
     if (!form.consentement) return setError(t('form.errConsent'))
@@ -123,6 +198,22 @@ export default function TestimonialForm() {
               className="block w-full cursor-pointer rounded-xl border border-dashed border-ligne bg-white p-3 text-base file:mr-4 file:cursor-pointer file:rounded-full file:border-0 file:bg-night file:px-4 file:py-2 file:font-semibold file:text-white" />
             <span className="text-sm text-soft">{t('form.audioHelp')}</span>
           </label>
+
+          <div className="grid gap-3 rounded-2xl border border-ligne bg-white p-4">
+            <p className="font-semibold">{t('form.recordVoice')}</p>
+            <p className="text-sm text-soft">{t('form.recordVoiceHelp')}</p>
+            {recording ? (
+              <button type="button" onClick={stopRecording} className="justify-self-start rounded-full bg-rouge px-5 py-2.5 font-bold text-white">
+                {t('form.stopRecording')}
+              </button>
+            ) : (
+              <button type="button" onClick={startRecording} disabled={status === 'sending'} className="justify-self-start rounded-full bg-night px-5 py-2.5 font-bold text-white disabled:opacity-50">
+                {audio ? t('form.recordAgain') : t('form.startRecording')}
+              </button>
+            )}
+            {recording && <p role="status" aria-live="polite" className="font-semibold text-rouge">{t('form.recording')}</p>}
+            {audio && audioPreview && <audio className="w-full" controls preload="metadata" src={audioPreview}>{t('form.audioPreview')}</audio>}
+          </div>
 
           <label className="flex cursor-pointer items-start gap-3">
             <input type="checkbox" checked={form.consentement} onChange={set('consentement')} className="mt-1 size-5 shrink-0 accent-vert" />

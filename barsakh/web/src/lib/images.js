@@ -19,7 +19,7 @@ export const IMAGES = {
   // Grande photo de fond de l'accueil, derrière la pirogue (facultatif)
   hero: '/images/galerie/acceuil.jpg',
   // Section « La route » : pirogues sur une plage de départ
-  route: '/images/galerie/route-itinéraire.jpg',
+  route: '/images/galerie/itinéraire.jpg',
   // Section « Aux jeunes »
   jeunes: '/images/galerie/jeunes.jpg',
   // Section « Aux parents »
@@ -31,4 +31,11 @@ export const IMAGES = {
 export const GALERIE = [
   { src: '/images/galerie/images.jpg', fr: 'Une pirogue en mer', wo: 'Gaal ci biir géej gi' },
   { src: '/images/galerie/jeunes.jpg', fr: 'Des jeunes réunis', wo: 'Ndaw ñu daje' },
+  { src: '/images/galerie/images(5).jpg', fr: 'Une pirogue en mer', wo: 'Gaal ci biir géej gi' },
+  { src: '/images/galerie/images(6).jpg', fr: 'Des jeunes réunis', wo: 'Ndaw ñu daje' },
+{ src: '/images/galerie/images(7).jpg', fr: 'Une pirogue en mer', wo: 'Gaal ci biir géej gi' },
+  { src: '/images/galerie/images(8).jpg', fr: 'Des jeunes réunis', wo: 'Ndaw ñu daje' },
+{ src: '/images/galerie/images(9).jpg', fr: 'Une pirogue en mer', wo: 'Gaal ci biir géej gi' },
+  { src: '/images/galerie/images(10).jpg', fr: 'Des jeunes réunis', wo: 'Ndaw ñu daje' },
+
 ]

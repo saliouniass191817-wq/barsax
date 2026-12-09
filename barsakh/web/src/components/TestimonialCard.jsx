@@ -18,8 +18,7 @@ export default function TestimonialCard({ item }) {
         </div>
       )}
       <footer className="mt-auto flex flex-wrap items-center gap-2 pt-5 text-sm">
-        <strong>{item.prenom || t('voices.anonymous')}</strong>
-        {item.ville && <span className="text-soft">· {item.ville}</span>}
+        <strong>{t('voices.anonymous')}</strong>
         <span className="rounded-full bg-night/5 px-2.5 py-0.5 font-semibold">{t(`voices.profiles.${item.profil}`)}</span>
         <span className="ml-auto text-soft">{date}</span>
       </footer>

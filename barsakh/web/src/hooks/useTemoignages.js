@@ -28,7 +28,7 @@ export default function useTemoignages(limit = 50) {
     let alive = true
     supabase
       .from('temoignages')
-      .select('id, created_at, prenom, ville, profil, langue, contenu, audio_path')
+      .select('id, created_at, profil, langue, contenu, audio_path')
       .eq('statut', 'publie')
       .order('created_at', { ascending: false })
       .limit(limit)

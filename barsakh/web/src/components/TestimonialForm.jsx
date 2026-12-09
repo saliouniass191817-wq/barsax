@@ -1,135 +1,155 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { supabase, AUDIO_BUCKET } from '../lib/supabase'
+import { supabase } from '../lib/supabase'
 import Icon from './Icon'
 
 const MAX_AUDIO = 10 * 1024 * 1024
 const PROFILES = ['rescape', 'famille', 'revenu', 'autre']
 const field = 'w-full rounded-xl border border-ligne bg-white px-4 py-3 text-base outline-none transition focus:border-vert focus:ring-4 focus:ring-vert/15'
 
+function createWithdrawalCode() {
+  const bytes = crypto.getRandomValues(new Uint8Array(32))
+  return btoa(String.fromCharCode(...bytes)).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '')
+}
+
 export default function TestimonialForm() {
   const { t, i18n } = useTranslation()
-  const [form, setForm] = useState({ prenom: '', ville: '', profil: 'rescape', langue: i18n.language, contenu: '', consentement: false, site: '' })
+  const [form, setForm] = useState({ profil: 'rescape', langue: i18n.language, contenu: '', consentement: false })
   const [audio, setAudio] = useState(null)
-  const [status, setStatus] = useState('idle') // idle | sending | done
+  const [status, setStatus] = useState('idle')
   const [error, setError] = useState('')
+  const [withdrawalCode, setWithdrawalCode] = useState('')
+  const [withdrawalInput, setWithdrawalInput] = useState('')
+  const [withdrawalStatus, setWithdrawalStatus] = useState('idle')
+  const [withdrawalError, setWithdrawalError] = useState('')
 
-  const set = (k) => (e) => setForm({ ...form, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value })
+  const set = (key) => (event) => setForm({ ...form, [key]: event.target.type === 'checkbox' ? event.target.checked : event.target.value })
 
-  async function onSubmit(e) {
-    e.preventDefault()
+  async function onSubmit(event) {
+    event.preventDefault()
     setError('')
-    if (form.site) return // champ piège anti-robots
     if (!form.contenu.trim() && !audio) return setError(t('form.errRequired'))
-    if (audio && audio.size > MAX_AUDIO) return setError(t('form.errAudio'))
+    if (audio && (audio.size > MAX_AUDIO || !audio.type.startsWith('audio/'))) return setError(t('form.errAudio'))
     if (!form.consentement) return setError(t('form.errConsent'))
 
     setStatus('sending')
+    const code = createWithdrawalCode()
+    const body = new FormData()
+    body.set('action', 'submit')
+    body.set('profil', form.profil)
+    body.set('langue', form.langue)
+    body.set('contenu', form.contenu.trim())
+    body.set('consentement', 'true')
+    body.set('withdrawal_code', code)
+    if (audio) body.set('audio', audio)
+
     try {
-      let audio_path = null
-      if (audio) {
-        // Nom imposé par la règle Supabase : <uuid>.<1 à 10 lettres/chiffres>
-        const rawExt = audio.name.includes('.') ? audio.name.split('.').pop().toLowerCase().replace(/[^a-z0-9]/g, '') : ''
-        const ext = /^[a-z0-9]{1,10}$/.test(rawExt) ? rawExt : 'mp3'
-        audio_path = `${crypto.randomUUID()}.${ext}`
-        const { error: upErr } = await supabase.storage.from(AUDIO_BUCKET).upload(audio_path, audio, { contentType: audio.type })
-        if (upErr) throw upErr
-      }
-      const { error: insErr } = await supabase.from('temoignages').insert({
-        prenom: form.prenom.trim() || null,
-        ville: form.ville.trim() || null,
-        profil: form.profil,
-        langue: form.langue,
-        contenu: form.contenu.trim() || null,
-        audio_path,
-        consentement: true,
-      })
-      if (insErr) throw insErr
+      const { error: submitError } = await supabase.functions.invoke('testimonial', { body })
+      if (submitError) throw submitError
+      setWithdrawalCode(code)
       setStatus('done')
-    } catch (err) {
-      console.error(err)
+    } catch {
       setError(t('form.errSend'))
       setStatus('idle')
     }
   }
 
-  if (status === 'done') {
-    return (
-      <div className="rounded-3xl bg-vert/10 p-8 text-center" role="status">
-        <span className="mx-auto grid size-14 place-items-center rounded-full bg-vert text-white"><Icon name="check" className="size-7" strokeWidth={3} /></span>
-        <p className="mt-4 text-lg font-semibold">{t('form.success')}</p>
-      </div>
-    )
+  async function onWithdraw(event) {
+    event.preventDefault()
+    setWithdrawalError('')
+    setWithdrawalStatus('sending')
+    const body = new FormData()
+    body.set('action', 'withdraw')
+    body.set('withdrawal_code', withdrawalInput.trim())
+    try {
+      const { error: removeError } = await supabase.functions.invoke('testimonial', { body })
+      if (removeError) throw removeError
+      setWithdrawalStatus('done')
+      setWithdrawalInput('')
+      setWithdrawalCode('')
+    } catch {
+      setWithdrawalError(t('form.errWithdraw'))
+      setWithdrawalStatus('idle')
+    }
   }
 
-  const disabled = !supabase || status === 'sending'
+  if (!supabase) return <p className="rounded-xl bg-jaune/20 px-4 py-3 text-sm font-semibold">{t('form.notConfigured')}</p>
 
   return (
-    <form onSubmit={onSubmit} noValidate className="grid gap-5 rounded-3xl border border-ligne bg-sable-2 p-6 sm:p-8">
-      {!supabase && <p className="rounded-xl bg-jaune/20 px-4 py-3 text-sm font-semibold">{t('form.notConfigured')}</p>}
-
-      <div className="grid gap-5 sm:grid-cols-2">
-        <label className="grid gap-1.5">
-          <span className="font-semibold">{t('form.name')}</span>
-          <input id="f-prenom" className={field} value={form.prenom} onChange={set('prenom')} placeholder={t('form.namePh')} maxLength={60} />
-        </label>
-        <label className="grid gap-1.5">
-          <span className="font-semibold">{t('form.city')}</span>
-          <input id="f-ville" className={field} value={form.ville} onChange={set('ville')} maxLength={80} />
-        </label>
-      </div>
-
-      <fieldset>
-        <legend className="mb-2 font-semibold">{t('form.profile')}</legend>
-        <div className="flex flex-wrap gap-2">
-          {PROFILES.map((p) => (
-            <label key={p} className={`cursor-pointer rounded-full border px-4 py-2.5 font-semibold transition has-focus-visible:ring-4 has-focus-visible:ring-jaune ${form.profil === p ? 'border-night bg-night text-white' : 'border-ligne bg-white hover:border-night/40'}`}>
-              <input type="radio" name="profil" value={p} checked={form.profil === p} onChange={set('profil')} className="sr-only" />
-              {t(`voices.profiles.${p}`)}
-            </label>
-          ))}
+    <div className="grid gap-6">
+      {status === 'done' ? (
+        <div className="rounded-3xl bg-vert/10 p-8 text-center" role="status">
+          <span className="mx-auto grid size-14 place-items-center rounded-full bg-vert text-white"><Icon name="check" className="size-7" strokeWidth={3} /></span>
+          <p className="mt-4 text-lg font-semibold">{t('form.success')}</p>
+          <p className="mt-3 text-sm">{t('form.withdrawalCodeHelp')}</p>
+          <code className="mt-2 block select-all break-all rounded-xl bg-white p-3 font-mono text-sm">{withdrawalCode}</code>
         </div>
-      </fieldset>
+      ) : (
+        <form onSubmit={onSubmit} className="grid gap-5 rounded-3xl border border-ligne bg-sable-2 p-6 sm:p-8">
+          <div className="grid gap-5 sm:grid-cols-2">
+            <fieldset>
+              <legend className="mb-2 font-semibold">{t('form.profile')}</legend>
+              <div className="flex flex-wrap gap-2">
+                {PROFILES.map((profile) => (
+                  <label key={profile} className={`cursor-pointer rounded-full border px-4 py-2.5 font-semibold transition has-focus-visible:ring-4 has-focus-visible:ring-jaune ${form.profil === profile ? 'border-night bg-night text-white' : 'border-ligne bg-white hover:border-night/40'}`}>
+                    <input type="radio" name="profil" value={profile} checked={form.profil === profile} onChange={set('profil')} className="sr-only" />
+                    {t(`voices.profiles.${profile}`)}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend className="mb-2 font-semibold">{t('form.language')}</legend>
+              <div className="flex gap-2">
+                {[['fr', 'Français'], ['wo', 'Wolof']].map(([value, label]) => (
+                  <label key={value} className={`cursor-pointer rounded-full border px-4 py-2.5 font-semibold transition has-focus-visible:ring-4 has-focus-visible:ring-jaune ${form.langue === value ? 'border-night bg-night text-white' : 'border-ligne bg-white hover:border-night/40'}`}>
+                    <input type="radio" name="langue" value={value} checked={form.langue === value} onChange={set('langue')} className="sr-only" />
+                    {label}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          </div>
 
-      <fieldset>
-        <legend className="mb-2 font-semibold">{t('form.language')}</legend>
-        <div className="flex gap-2">
-          {[['fr', 'Français'], ['wo', 'Wolof']].map(([v, l]) => (
-            <label key={v} className={`cursor-pointer rounded-full border px-4 py-2.5 font-semibold transition has-focus-visible:ring-4 has-focus-visible:ring-jaune ${form.langue === v ? 'border-night bg-night text-white' : 'border-ligne bg-white hover:border-night/40'}`}>
-              <input type="radio" name="langue" value={v} checked={form.langue === v} onChange={set('langue')} className="sr-only" />
-              {l}
-            </label>
-          ))}
-        </div>
-      </fieldset>
+          <label className="grid gap-1.5">
+            <span className="font-semibold">{t('form.text')}</span>
+            <textarea className={`${field} min-h-40 resize-y`} value={form.contenu} onChange={set('contenu')} placeholder={t('form.textPh')} maxLength={5000} />
+            <span className="text-right text-sm text-soft">{form.contenu.length} / 5000</span>
+          </label>
 
-      <label className="grid gap-1.5">
-        <span className="font-semibold">{t('form.text')}</span>
-        <textarea id="f-contenu" className={`${field} min-h-40 resize-y`} value={form.contenu} onChange={set('contenu')} placeholder={t('form.textPh')} maxLength={5000} />
-        <span className="text-right text-sm text-soft">{form.contenu.length} / 5000</span>
-      </label>
+          <label className="grid gap-1.5">
+            <span className="font-semibold">{t('form.audio')}</span>
+            <input type="file" accept="audio/*" onChange={(event) => setAudio(event.target.files?.[0] ?? null)}
+              className="block w-full cursor-pointer rounded-xl border border-dashed border-ligne bg-white p-3 text-base file:mr-4 file:cursor-pointer file:rounded-full file:border-0 file:bg-night file:px-4 file:py-2 file:font-semibold file:text-white" />
+            <span className="text-sm text-soft">{t('form.audioHelp')}</span>
+          </label>
 
-      <label className="grid gap-1.5">
-        <span className="font-semibold">{t('form.audio')}</span>
-        <input id="f-audio" type="file" accept="audio/*" onChange={(e) => setAudio(e.target.files?.[0] ?? null)}
-          className="block w-full cursor-pointer rounded-xl border border-dashed border-ligne bg-white p-3 text-base file:mr-4 file:cursor-pointer file:rounded-full file:border-0 file:bg-night file:px-4 file:py-2 file:font-semibold file:text-white" />
-        <span className="text-sm text-soft">{t('form.audioHelp')}</span>
-      </label>
+          <label className="flex cursor-pointer items-start gap-3">
+            <input type="checkbox" checked={form.consentement} onChange={set('consentement')} className="mt-1 size-5 shrink-0 accent-vert" />
+            <span>{t('form.consent')}</span>
+          </label>
 
-      {/* Champ invisible : seuls les robots le remplissent */}
-      <input type="text" name="site" value={form.site} onChange={set('site')} tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
+          {error && <p className="rounded-xl bg-rouge/10 px-4 py-3 font-semibold text-rouge" role="alert">{error}</p>}
 
-      <label className="flex cursor-pointer items-start gap-3">
-        <input id="f-consent" type="checkbox" checked={form.consentement} onChange={set('consentement')} className="mt-1 size-5 shrink-0 accent-vert" />
-        <span>{t('form.consent')}</span>
-      </label>
+          <button type="submit" disabled={status === 'sending'}
+            className="inline-flex min-h-13 cursor-pointer items-center justify-center gap-2 rounded-full bg-night px-8 py-3.5 text-lg font-bold text-white transition hover:bg-night-2 disabled:cursor-not-allowed disabled:opacity-50 sm:justify-self-start">
+            {status === 'sending' ? t('form.sending') : t('form.submit')}
+          </button>
+        </form>
+      )}
 
-      {error && <p className="rounded-xl bg-rouge/10 px-4 py-3 font-semibold text-rouge" role="alert">{error}</p>}
-
-      <button type="submit" disabled={disabled}
-        className="inline-flex min-h-13 cursor-pointer items-center justify-center gap-2 rounded-full bg-night px-8 py-3.5 text-lg font-bold text-white transition hover:bg-night-2 disabled:cursor-not-allowed disabled:opacity-50 sm:justify-self-start">
-        {status === 'sending' ? t('form.sending') : t('form.submit')}
-      </button>
-    </form>
+      <form onSubmit={onWithdraw} className="grid gap-3 rounded-2xl border border-ligne p-5">
+        <label className="grid gap-1.5">
+          <span className="font-semibold">{t('form.withdraw')}</span>
+          <input value={withdrawalInput} onChange={(event) => setWithdrawalInput(event.target.value)} maxLength={43} autoComplete="off" className={field} />
+        </label>
+        {withdrawalError && <p className="font-semibold text-rouge" role="alert">{withdrawalError}</p>}
+        {withdrawalStatus === 'done' && <p role="status">{t('form.withdrawn')}</p>}
+        <button type="submit" disabled={withdrawalStatus === 'sending' || withdrawalInput.length !== 43}
+          className="justify-self-start rounded-full border border-night px-5 py-2.5 font-semibold disabled:opacity-50">
+          {withdrawalStatus === 'sending' ? t('form.sending') : t('form.withdrawButton')}
+        </button>
+      </form>
+    </div>
   )
 }

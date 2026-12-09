@@ -103,7 +103,7 @@
   },
   "form": {
     "title": "Partager mon histoire",
-    "lead": "Ton histoire peut sauver une vie. Elle sera relue par notre équipe avant d'être publiée. Tu peux rester anonyme.",
+    "lead": "Ton histoire peut sauver une vie. Elle sera relue avant publication. Aucun nom ni lieu n'est demandé ou affiché.",
     "name": "Prénom (facultatif)",
     "namePh": "Laisse vide pour rester anonyme",
     "city": "Ville ou village (facultatif)",
@@ -113,22 +113,55 @@
     "textPh": "Raconte ce que tu as vécu, ce que tu voudrais dire aux jeunes qui pensent partir…",
     "audio": "Ou envoie un message vocal (facultatif)",
     "audioHelp": "Fichier audio, 10 Mo maximum. Pratique si tu préfères parler en wolof.",
-    "consent": "J'accepte que mon témoignage soit publié sur ce site, après relecture.",
+    "consent": "J'accepte que mon témoignage soit publié après relecture. Je pourrai le retirer avec le code fourni après l'envoi.",
     "submit": "Envoyer mon témoignage",
     "sending": "Envoi en cours…",
     "success": "Merci. Ton témoignage a bien été reçu. Il sera publié après relecture.",
+    "withdrawalCodeHelp": "Garde ce code en lieu sûr. Il permet de retirer ton témoignage plus tard.",
+    "withdraw": "Retirer un témoignage avec son code",
+    "withdrawButton": "Retirer mon témoignage",
+    "withdrawn": "Ton témoignage et son audio ont été retirés.",
+    "errWithdraw": "Impossible de retirer ce témoignage. Vérifie le code et réessaie.",
     "errRequired": "Écris un témoignage ou ajoute un message vocal.",
     "errConsent": "Merci de cocher la case d'accord pour la publication.",
     "errAudio": "Le fichier audio dépasse 10 Mo.",
     "errSend": "L'envoi a échoué. Vérifie ta connexion et réessaie.",
     "notConfigured": "Le formulaire sera actif dès que la base de données Supabase sera connectée."
   },
+  "admin": {
+    "eyebrow": "Espace privé",
+    "title": "Modération",
+    "lead": "Consulte et modère les témoignages envoyés avant leur publication.",
+    "notConfigured": "La connexion Supabase n'est pas configurée.",
+    "loading": "Chargement…",
+    "signIn": "Connexion administrateur",
+    "email": "Adresse e-mail",
+    "password": "Mot de passe",
+    "signingIn": "Connexion…",
+    "signInError": "Connexion impossible. Vérifie tes identifiants et réessaie.",
+    "signedInAs": "Connecté en tant que",
+    "signOut": "Se déconnecter",
+    "accessDenied": "Ce compte n'a pas accès à la modération.",
+    "updateError": "La modification n'a pas abouti. Réessaie.",
+    "refresh": "Actualiser",
+    "filters": "Filtrer les témoignages",
+    "empty": "Aucun témoignage dans cette catégorie.",
+    "approve": "Publier",
+    "reject": "Refuser",
+    "audioUnsupported": "Ton navigateur ne peut pas lire cet audio.",
+    "status": {
+      "all": "Tous",
+      "en_attente": "En attente",
+      "publie": "Publiés",
+      "refuse": "Refusés"
+    }
+  },
   "footer": {
     "about": "Un site d'information et de sensibilisation sur la migration irrégulière entre le Sénégal et l'Espagne.",
     "more": "Pour aller plus loin",
     "missingTitle": "Un proche a disparu ?",
     "missingText": "La Croix-Rouge sénégalaise et le CICR aident les familles à rechercher un proche disparu sur la route migratoire.",
-    "note": "Les chiffres proviennent des sources citées et doivent être mis à jour régulièrement."
+    "note": ""
   },
-  "photo": { "missing": "Image à ajouter" }
+  "photo": { "credit":"pirogue", "source":"" }
 }

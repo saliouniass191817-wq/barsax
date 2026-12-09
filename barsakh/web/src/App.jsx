@@ -6,6 +6,7 @@ import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Home from './pages/Home'
 import Temoignages from './pages/Temoignages'
+import Admin from './pages/Admin'
 
 function preferredLang() {
   try {
@@ -52,6 +53,7 @@ export default function App() {
       <Route path="/:lang" element={<LangLayout />}>
         <Route index element={<Home />} />
         <Route path="temoignages" element={<Temoignages />} />
+        <Route path="admin" element={<Admin />} />
         <Route path="*" element={<Navigate to="." replace />} />
       </Route>
     </Routes>

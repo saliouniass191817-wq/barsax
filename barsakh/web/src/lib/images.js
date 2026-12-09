@@ -17,20 +17,18 @@
 
 export const IMAGES = {
   // Grande photo de fond de l'accueil, derrière la pirogue (facultatif)
-  hero: '/images/accueil.jpg',
+  hero: '/images/galerie/acceuil.jpg',
   // Section « La route » : pirogues sur une plage de départ
-  route: '/images/route-plage.jpg',
+  route: '/images/galerie/jeunes.jpg',
   // Section « Aux jeunes »
-  jeunes: '/images/jeunes.jpg',
+  jeunes: '/images/galerie/jeunes.jpg',
   // Section « Aux parents »
-  parents: '/images/parents.jpg',
+  parents: '/images/galerie/images.jpg',
 }
 
 // Section « En images » : ajoute ou retire des lignes librement.
 // Les légendes sont en français (fr) et en wolof (wo).
 export const GALERIE = [
-  { src: '/images/galerie/1.jpg', fr: 'Pirogues sur la plage de Mbour', wo: 'Gaal yi ci tefesu Mbuur' },
-  { src: '/images/galerie/2.jpg', fr: 'Le port de pêche au lever du jour', wo: 'Waaf bi ci suba teel' },
-  { src: '/images/galerie/3.jpg', fr: 'Une mère qui attend des nouvelles', wo: 'Benn yaay buy xaar xibaar' },
-  { src: '/images/galerie/4.jpg', fr: "L'océan Atlantique au large", wo: 'Géej gu xóot gi' },
+  { src: '/images/galerie/images.jpg', fr: 'Une pirogue en mer', wo: 'Gaal ci biir géej gi' },
+  { src: '/images/galerie/jeunes.jpg', fr: 'Des jeunes réunis', wo: 'Ndaw ñu daje' },
 ]
